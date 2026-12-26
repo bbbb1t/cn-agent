@@ -1,0 +1,27 @@
+[build]
+  publish = "web"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/chapters"
+  to = "/.netlify/functions/chapters"
+  status = 200
+
+[[redirects]]
+  from = "/api/points"
+  to = "/.netlify/functions/points"
+  status = 200
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
