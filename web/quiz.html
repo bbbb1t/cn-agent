@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>计算机网络 · 随堂练习</title>
+<link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#F4F6FB;--card:#fff;--ink:#1E2433;--ink2:#4A5568;--muted:#8A94A6;--line:#E4E8F0;
+  --brand:#4F46E5;--brand-d:#3730A3;--brand-l:#EEF0FF;--ok:#22A06B;--no:#E5484D;--amber:#B07800}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:56px;padding:0 4px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .brand{font-size:14.5px;font-weight:900;color:var(--brand-d);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar a{color:var(--brand-d);text-decoration:none;font-size:12px;font-weight:900;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px}
+.topbar .me{font-size:12px;font-weight:800;color:#4B5563;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.hero{margin:16px 0 10px;border-radius:20px;padding:18px 18px 16px;border:1px solid var(--line);
+  background:radial-gradient(600px 200px at 100% 0%,rgba(99,102,241,.15),transparent 70%),linear-gradient(135deg,#fff,#F7F8FF)}
+.hero h1{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.hero p{margin:0;font-size:12.5px;color:var(--ink2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:11px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.qsets{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.qset{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;
+  border-radius:14px;padding:13px 15px;cursor:pointer;text-align:left;box-shadow:0 3px 0 var(--line);transition:transform .06s,box-shadow .06s}
+.qset:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.qset b{font-size:14px;font-weight:900}
+.qset span{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}
+.backrow{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.btn{border:0;border-radius:12px;padding:8px 13px;font-size:12.5px;font-weight:900;cursor:pointer}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:#4B5563;box-shadow:0 2px 0 var(--line)}
+.btn.ghost:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)}
+.qtitle{font-size:15px;font-weight:900}
+.qintro{font-size:12px;color:#6B7280;font-weight:700;margin:0 2px 4px;line-height:1.7}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:11px;box-shadow:0 2px 0 var(--line)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qnum{width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.qkind{font-size:10.5px;font-weight:800;color:var(--muted);background:#F3F5F8;border-radius:6px;padding:2px 7px}
+.qstem{font-size:13.5px;line-height:1.85;font-weight:700;color:#2A3142;word-break:break-word}
+.qimg{max-width:100%;height:auto;vertical-align:middle;margin:2px}
+.qopts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.qopt{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:12px;padding:9px 11px;font-size:13px;font-weight:700;color:#2A3142;cursor:pointer;line-height:1.75}
+.qopt .ol{width:20px;height:20px;border-radius:6px;background:#F3F5F8;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.qopt.right{border-color:var(--ok);background:#F1FFF6}
+.qopt.wrong{border-color:var(--no);background:#FFF4F4}
+.qopt.right .ol{background:var(--ok);color:#fff}
+.qopt.wrong .ol{background:var(--no);color:#fff}
+.qfeedback{margin-top:9px;font-size:12.5px;font-weight:800}
+.qfeedback .ok{color:var(--ok)}.qfeedback .no{color:var(--no)}
+.qreveal{margin-top:9px;font-size:12px;font-weight:800;color:#4B5563;cursor:pointer}
+.qexp{margin-top:9px;border-top:1px dashed #E4E8F0;padding-top:9px}
+.qitem{font-size:12.5px;line-height:1.85;color:#374151;font-weight:600;margin-top:7px}
+.qitem .lbl{font-size:10.5px;font-weight:900;color:var(--brand);letter-spacing:.04em;margin-bottom:2px}
+.qitem.kp{background:#FFF9E8;border:1px solid #FFE8A3;border-radius:10px;padding:8px 10px;color:#7A5A00}
+.qitem.kp .lbl{color:var(--amber)}
+.onote{font-size:12px;line-height:1.78;margin:2px 0}
+.onote b{color:var(--brand);margin-right:4px}
+.qanswer{font-size:13px;font-weight:800;color:#2A3142;line-height:1.85;margin-top:6px;white-space:pre-wrap}
+.empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;line-height:1.9}
+.skel{height:64px;border-radius:14px;background:linear-gradient(90deg,#F1F3F8 25%,#E9ECF4 37%,#F1F3F8 63%);background-size:400% 100%;animation:sk 1.2s infinite;margin-bottom:9px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">计算机网络 · 随堂练习</div>
+    <a href="index.html">← 复习首页</a>
+    <div class="me">丁楷津 202414030204</div>
+  </div>
+  <div id="app"><div class="empty">加载中…</div></div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var QUIZ = null, answers = {};
+  var app = document.getElementById("app");
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function qParts(p){
+    return (p||[]).map(function(x){
+      if(x.t!=null) return esc(x.t).replace(/\n/g,"<br>");
+      return '<img class="qimg" src="'+x.i+'">';
+    }).join("");
+  }
+  function qKind(k){ return k==="judge" ? "判断题" : (k==="short" ? "简答题" : "单选题"); }
+  function viewList(){
+    var qn = 0; QUIZ.sets.forEach(function(s){ qn += s.questions.length; });
+    var h = '<div class="hero"><h1>学习通 · 随堂练习</h1><p>共 ' + QUIZ.sets.length + ' 次随堂练习、' + qn + ' 道题，带正确答案、解析、选项解析和知识点。</p>'
+      + '<div class="chips"><span class="pill">点击选项即时判对错</span><span class="pill">答案 + 解析</span><span class="pill">知识点详解</span></div></div><div class="qsets">';
+    QUIZ.sets.forEach(function(st){
+      h += '<button class="qset" data-set="'+esc(st.set)+'"><b>'+esc(st.title)+'</b><span>'+st.questions.length+' 题'+(st.date?' · '+esc(st.date):'')+'</span></button>';
+    });
+    return h + '</div>';
+  }
+  function detail(q){
+    var h = '<div class="qexp">';
+    if(q.exp) h += '<div class="qitem"><div class="lbl">解析</div><div>'+esc(q.exp).replace(/\n/g,"<br>")+'</div></div>';
+    if(q.official && q.official !== q.exp){
+      h += '<div class="qitem"><div class="lbl">学习通原解析</div><div>'+esc(q.official).replace(/\n/g,"<br>")+'</div></div>';
+    }
+    if(q.optNotes && Object.keys(q.optNotes).length){
+      h += '<div class="qitem"><div class="lbl">选项解析</div>';
+      Object.keys(q.optNotes).forEach(function(k){ h += '<div class="onote"><b>'+esc(k)+'</b>'+esc(q.optNotes[k])+'</div>'; });
+      h += '</div>';
+    }
+    if(q.kp || q.kpNote){
+      h += '<div class="qitem kp"><div class="lbl">知识点'+(q.kp?' · '+esc(q.kp):'')+'</div><div>'+esc(q.kpNote||"")+'</div></div>';
+    }
+    return h + '</div>';
+  }
+  function viewSet(slug){
+    var st = (QUIZ.sets||[]).filter(function(s){ return s.set===slug; })[0];
+    if(!st) return '<div class="empty">找不到这次练习</div>';
+    var h = '<div class="backrow"><button class="btn ghost" data-list="1">← 返回</button><div class="qtitle">'+esc(st.title)+'</div></div>';
+    h += '<div class="qintro">'+st.questions.length+' 题'+(st.date?' · '+esc(st.date):'')+' · 点击选项即时判断，也可点开看答案解析</div>';
+    st.questions.forEach(function(q, idx){
+      var chosen = answers[q.id] || "";
+      h += '<div class="qcard"><div class="qhead"><span class="qnum">'+(idx+1)+'</span><span class="qkind">'+qKind(q.kind)+'</span></div>';
+      h += '<div class="qstem">'+qParts(q.stem)+'</div>';
+      if(q.kind==="short"){
+        h += '<div class="qshort"><details><summary class="qreveal">查看参考答案与解析</summary><div class="qanswer">参考答案：'+esc(q.ans)+'</div>'+detail(q)+'</details></div>';
+      } else {
+        var opts = (q.opts && q.opts.length) ? q.opts : [{k:"对",parts:[{t:"对"}]},{k:"错",parts:[{t:"错"}]}];
+        h += '<div class="qopts">';
+        opts.forEach(function(o){
+          var cls = "qopt";
+          if(chosen){ if(o.k===q.ans) cls += " right"; else if(o.k===chosen) cls += " wrong"; }
+          h += '<button class="'+cls+'" data-q="'+esc(q.id)+'" data-k="'+esc(o.k)+'"><span class="ol">'+esc(o.k)+'</span><span>'+qParts(o.parts)+'</span></button>';
+        });
+        h += '</div>';
+        if(chosen){
+          h += '<div class="qfeedback">'+(chosen===q.ans?'<b class="ok">✓ 答对了</b>':'<b class="no">✗ 答错了</b>')+'　正确答案：<b>'+esc(q.ans)+'</b></div>';
+          h += detail(q);
+        } else {
+          h += '<details class="qreveal"><summary>先想一下，再看答案解析</summary>'+detail(q)+'</details>';
+        }
+      }
+      h += '</div>';
+    });
+    return h;
+  }
+  function bind(){
+    app.querySelectorAll(".qset").forEach(function(el){
+      el.onclick = function(){ openSet(el.dataset.set); };
+    });
+    app.querySelectorAll("[data-list]").forEach(function(el){
+      el.onclick = function(){ app.innerHTML = viewList(); bind(); window.scrollTo(0,0); };
+    });
+    app.querySelectorAll(".qopt").forEach(function(el){
+      el.onclick = function(){ answers[el.dataset.q] = el.dataset.k; rerenderSet(); };
+    });
+  }
+  var currentSet = null;
+  function rerenderSet(){
+    if(currentSet){ app.innerHTML = viewSet(currentSet); bind(); }
+  }
+  function openSet(slug){
+    currentSet = slug;
+    app.innerHTML = viewSet(slug); bind(); window.scrollTo(0,0);
+  }
+  // override qset click to remember currentSet
+  function bindList(){
+    app.innerHTML = viewList();
+    app.querySelectorAll(".qset").forEach(function(el){
+      el.onclick = function(){ openSet(el.dataset.set); };
+    });
+  }
+  fetch("quiz.json").then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(d){
+    QUIZ = d;
+    bindList();
+  }).catch(function(e){
+    app.innerHTML = '<div class="empty">随堂练习加载失败：' + esc(e.message) + '<br>请刷新重试</div>';
+  });
+})();
+</script>
+</body>
+</html>
