@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>计算机网络 · 随堂练习</title>
+<title>计算机网络 · 练习与作业</title>
 <link rel="icon" href="favicon.ico">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ button{font-family:inherit}
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand">计算机网络 · 随堂练习</div>
+    <div class="brand">计算机网络 · 练习与作业</div>
     <a href="index.html">← 复习首页</a>
     <div class="me">丁楷津 202414030204</div>
   </div>
@@ -91,7 +91,7 @@ button{font-family:inherit}
   function qKind(k){ return k==="judge" ? "判断题" : (k==="short" ? "简答题" : "单选题"); }
   function viewList(){
     var qn = 0; QUIZ.sets.forEach(function(s){ qn += s.questions.length; });
-    var h = '<div class="hero"><h1>学习通 · 随堂练习</h1><p>共 ' + QUIZ.sets.length + ' 次随堂练习、' + qn + ' 道题，带正确答案、解析、选项解析和知识点。</p>'
+    var h = '<div class="hero"><h1>学习通 · 练习与作业</h1><p>共 ' + QUIZ.sets.length + ' 次随堂练习与作业、' + qn + ' 道题，带正确答案、解析、选项解析和知识点。</p>'
       + '<div class="chips"><span class="pill">点击选项即时判对错</span><span class="pill">答案 + 解析</span><span class="pill">知识点详解</span></div></div><div class="qsets">';
     QUIZ.sets.forEach(function(st){
       h += '<button class="qset" data-set="'+esc(st.set)+'"><b>'+esc(st.title)+'</b><span>'+st.questions.length+' 题'+(st.date?' · '+esc(st.date):'')+'</span></button>';
